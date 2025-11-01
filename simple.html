@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Result</title>
+</head>
+<body>
+
+  <h2>Add Student Info</h2>
+  Roll No: <input id="roll" type="number"><br>
+  Name: <input id="name" type="text"><br>
+  English: <input id="eng" type="number"><br>
+  Math: <input id="math" type="number"><br>
+  Science: <input id="sci" type="number"><br>
+  Urdu: <input id="urdu" type="number"><br>
+  <button onclick="addStudent()">Add Student</button>
+
+  <h2>Student Result Table</h2>
+  <table border="1" id="resultTable">
+    <tr>
+      <th>RollNo</th>
+      <th>Name</th>
+      <th>English</th>
+      <th>Math</th>
+      <th>Science</th>
+      <th>Urdu</th>
+      <th>Total Marks</th>
+      <th>Percentage</th>
+    </tr>
+  </table>
+
+  <script>
+    var students = [
+      { RollNo: 1, Name: "Aslam", English: 85, Math: 90, Science: 80, Urdu: 75 },
+      { RollNo: 2, Name: "Bilal", English: 80, Math: 70, Science: 75, Urdu: 85 }
+    ];
+
+    function showTable() {
+      var table = document.getElementById("resultTable");
+      table.innerHTML = `<tr>
+        <th>RollNo</th><th>Name</th><th>English</th><th>Math</th><th>Science</th><th>Urdu</th><th>Total Marks</th><th>Percentage</th>
+      </tr>`;
+      for (var i = 0; i < students.length; i++) {
+        var s = students[i];
+        var total = s.English + s.Math + s.Science + s.Urdu;
+        var percent = (total / 400 * 100).toFixed(2);
+        table.innerHTML += `<tr>
+          <td>${s.RollNo}</td><td>${s.Name}</td><td>${s.English}</td><td>${s.Math}</td><td>${s.Science}</td><td>${s.Urdu}</td>
+          <td>${total}</td><td>${percent}%</td>
+        </tr>`;
+      }
+    }
+
+    function addStudent() {
+      var newStudent = {
+        RollNo: parseInt(document.getElementById("roll").value),
+        Name: document.getElementById("name").value,
+        English: parseInt(document.getElementById("eng").value),
+        Math: parseInt(document.getElementById("math").value),
+        Science: parseInt(document.getElementById("sci").value),
+        Urdu: parseInt(document.getElementById("urdu").value)
+      };
+      students.push(newStudent);
+      showTable();
+    }
+
+    // Show initial data
+    showTable();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Student Result</title>
+  <style>
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #333;
+      padding: 8px;
+      text-align: center;
+    }
+    th {
+      background-color: #f2f2f2;
+    }
+    input {
+      margin: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Enter Student Information</h2>
+  <input type="number" id="rollNo" placeholder="Roll No">
+  <input type="text" id="name" placeholder="Name">
+  <input type="number" id="english" placeholder="English">
+  <input type="number" id="math" placeholder="Math">
+  <input type="number" id="science" placeholder="Science">
+  <input type="number" id="urdu" placeholder="Urdu">
+  <button onclick="addStudent()">Add Student</button>
+
+  <table id="resultTable">
+    <thead>
+      <tr>
+        <th>RollNo</th>
+        <th>Name</th>
+        <th>English</th>
+        <th>Math</th>
+        <th>Science</th>
+        <th>Urdu</th>
+        <th>Total Marks</th>
+        <th>Percentage</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    var Student_Info = [
+      { RollNo: 1, name: "Aslam", English: 85, Math: 90, Science: 80, Urdu: 75 },
+      { RollNo: 2, name: "Bilal", English: 80, Math: 70, Science: 75, Urdu: 85 }
+    ];
+
+    function calculateResults(student) {
+      student.Total = student.English + student.Math + student.Science + student.Urdu;
+      student.Percentage = ((student.Total / 400) * 100).toFixed(2);
+    }
+
+    function displayTable() {
+      const tbody = document.querySelector("#resultTable tbody");
+      tbody.innerHTML = "";
+      Student_Info.forEach(student => {
+        calculateResults(student);
+        const row = `<tr>
+          <td>${student.RollNo}</td>
+          <td>${student.name}</td>
+          <td>${student.English}</td>
+          <td>${student.Math}</td>
+          <td>${student.Science}</td>
+          <td>${student.Urdu}</td>
+          <td>${student.Total}</td>
+          <td>${student.Percentage}%</td>
+        </tr>`;
+        tbody.innerHTML += row;
+      });
+    }
+
+    function addStudent() {
+      const newStudent = {
+        RollNo: parseInt(document.getElementById("rollNo").value),
+        name: document.getElementById("name").value,
+        English: parseInt(document.getElementById("english").value),
+        Math: parseInt(document.getElementById("math").value),
+        Science: parseInt(document.getElementById("science").value),
+        Urdu: parseInt(document.getElementById("urdu").value)
+      };
+      Student_Info.push(newStudent);
+      displayTable();
+    }
+
+    // Initial display
+    displayTable();
+  </script>
+
+</body>
+</html>
